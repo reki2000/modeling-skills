@@ -3,7 +3,7 @@ name: stylized-low-poly-characters
 description: >-
   Build lightweight stylized low-poly humans and animals with readable
   faces, expressive poses and continuous situational animation. Use for
-  Blender game assets, mobile and web GLB delivery, three.js crowds,
+  game assets with or without Blender, mobile and web GLB delivery, three.js crowds,
   economical rigs, facial morphs and animated texture swaps.
 ---
 
@@ -12,6 +12,12 @@ description: >-
 Work offline after downloading permitted tools and assets. Record source,
 version, date and redistribution terms for each mesh, texture, font and clip.
 Use original primitives and hand-keyed clips as the baseline.
+
+## Choose a local toolchain
+
+Read [Local character tools and Blender alternatives](references/tools.md)
+for Blockbench or Dust3D modeling, scripted mesh checks and GLB playback.
+Use the export steps below with the chosen editor’s glTF exporter.
 
 ## Spend geometry where the camera sees it
 
