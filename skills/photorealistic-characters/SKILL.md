@@ -1,106 +1,179 @@
 ---
 name: photorealistic-characters
 description: >-
-  Create ultra-photorealistic human and animal models, close-up faces,
-  facial expressions, and continuous context-sensitive performance with or without Blender.
-  Use for anatomical sculpting, skin and fur, facial capture, gaze, and realistic
-  transitions between locomotion and interaction.
+  Build or source photorealistic humans and animals — close-up faces, skin,
+  hair/fur, gaze and expression, continuous situational performance — without
+  uncanny-valley, license or likeness traps. Use for digital doubles,
+  realistic game/film/web characters, facial/body capture, parametric body
+  models, and choosing scan/asset sources.
 ---
 
-# Direct a photorealistic character performance
+# Photorealistic characters: believable in motion, clean on paper
 
-Keep reconstruction, inference, animation and rendering local. Cache permitted
-inputs first. Record source, version, date, consent for likeness and footage,
-and terms for code, weights, base meshes and exported assets separately.
-Use manual sculpting and keyframes when rights or hardware rule out a model.
+Goal: a subject that survives three gates in order — still, silent video,
+video with sound — at the closest camera distance actually used, under
+lighting you did not cherry-pick, with rights you can state in one sentence.
+A perfect portrait that moves like a corpse has failed; so has a beautiful
+mesh whose model file may not enter a product.
 
-## Choose a local toolchain
+Fix first: species, camera distance and lens, still vs real-time vs offline,
+how close the face gets, and the rights question — whose likeness, what
+consent, may raw files be redistributed? Catalogs with licenses, evaluations
+and traps: [assets](references/assets.md), [tools](references/tools.md).
+Prefer local/offline; uploading a likeness to a cloud service is a rights
+decision, not just a technical one.
 
-Read [Local character tools and Blender alternatives](references/tools.md)
-for MakeHuman or Dust3D bases, SculptGL studies, Mitsuba 3 portrait renders
-and Filament previews. Keep an editable rig for continuous motion.
+## Pick a route by purpose, not by habit
 
-## Establish the shot and build the body
-
-1. Write down species, age, proportions, camera distance, lens, frame rate,
-   ground plane, stimulus position and what the subject knows. Match a neutral
-   front, profile and three-quarter view at the same scale. Solve perspective
-   before reshaping a nose or muzzle. For a still, pose the moment of interest
-   and check it from the adjacent angles.
-2. Block skull, rib cage, pelvis and load-bearing joints. For humans,
-   [SMPL-X](https://github.com/vchoutas/smplx) supplies a coupled body,
-   hand and face template when licensed. For a dog, place scapula, elbow,
-   carpus, stifle, hock and pads from side footage. Allow scapular travel and
-   keep the heel elevated in stance. For birds rebuild around keel, folded
-   wing, ankle and toes using species references.
-3. For a filmed animal evaluate [Animal Avatar](https://github.com/facebookresearch/AnimalAvatar)
-   against held-out silhouettes. Check template coverage before fitting.
-   Use [DeepLabCut](https://github.com/DeepLabCut/DeepLabCut) for visible
-   landmarks such as paws and nose. Inspect low-confidence frames by hand.
-   A single 2D track leaves depth ambiguous. Check another view or constrain
-   ground contacts and fixed bone lengths.
-4. Retopologize for deformation. Wrap loops around lids and mouth, carry
-   cheek flow toward the jaw, and add space at flexing joints. Test a squat
-   or crouch, neck twist and jaw opening before UVs and grooming.
-   Preserve topology and vertex order across all shape keys.
-
-## Build the face from the inside out
-
-- Seat spherical eyes in sockets. Fit lid margins against the globes across
-  gaze extremes, including a closed blink. Add a tear line and corneal
-  highlights. Place teeth, gums and tongue behind lips with real thickness.
-  Rotate the jaw near its condyles and add translation for wide opening.
-- For a human portrait, [DECA](https://github.com/yfeng95/DECA) can initialize
-  facial detail from an image. Verify profile depth, remove baked shadows,
-  and transfer deformations to the working topology. Calibrate neutral
-  offset and range per performer before mapping capture channels.
-- Separate left and right brow raise, brow knit, lid closure, cheek lift,
-  corner pull, lip press, funnel and jaw open. Use FACS movements as
-  observations. For a restrained smile ease in corner pull (AU12), then
-  cheek raise (AU6) if visible. Preserve lower-lid compression. Test smile
-  plus blink and smile plus speech at half and full strength. Sculpt the
-  residual distortion as a corrective driven by both inputs.
-- For speech mark closures on M/B/P and lower lip to upper teeth on F/V.
-  Blend toward the next vowel while retaining cheek intent. Give jaw travel
-  one owner to avoid doubling it in the lip shapes.
-- For dogs use [AnimalFACS](https://www.animalfacs.com/) species guidance.
-  Track ear base rotation, inner brow, lid tension, nose and lip movement
-  separately. Compare with the individual's resting ears and breathing.
-  For a cat also check whisker pad and ear swivel. Infer intent from the
-  whole sequence and surroundings. Avoid transferring human smile shapes.
-- Separate broad skin color, roughness, subsurface scattering at scene scale,
-  and fine displacement. Drive compression wrinkles locally. Groom fur along
-  growth direction with shorter strands near lids and lips. Review under
-  diffuse light and a moving rim light for waxy skin, flicker and clipping.
-
-## Animate cause, contact and recovery
-
-Mark the stimulus frame, target, support limbs, expected outcome and exit
-action. Block root and contacts first, then layer gaze, breath and expression.
-Use the following 24 fps timings as editable staging examples.
-
-| Frames | Walker hearing their name | Dog hearing a latch |
+| Route | Choose when | Watch out |
 | --- | --- | --- |
-| 0–11 | Continue stride, cue at 10 | Sniff ground, cue at 10 |
-| 12–18 | Shift eyes toward speaker, start head turn | Swivel near ear, interrupt sniff, lift muzzle |
-| 19–32 | Shorten next step, plant, turn chest over support | Orient head, shift weight off the paw that will step |
-| 33–48 | Recognize friend, soften lids and smile, step toward them | Familiar handler appears, release tension and approach |
-| Alternate exit | If mistaken, break gaze and resume from the planted foot | If source stays hidden, hold distance and sample the air |
+| CC0/Apache parametric base (MPFB, Blender Base Meshes, Anny, GNM, FLAME 2023 Open) | Original character, redistribution needed, fitting pipeline | Shape only: no skin texture, hair, eyes detail or clothes — budget those separately. Check which version: older FLAME and SMPL/SMPL-X/SMAL model files are registration-gated non-commercial, whatever the code license says |
+| Purchased scan (Renderpeople, 3D Scan Store, HumanAlloy, animal specialists) | Crowd/archviz/mid-distance, or hero head reference | Standard terms: embed in product yes, redistribute raw file no; free samples are often personal-use only. Posed scan ≠ animatable; rigged crowd scan ≠ close-up hero. Model release may not cover a recognizable digital double |
+| Hand sculpt + hand-keyed performance | Exact identity/style, full rights | Slowest; the only route with zero provenance risk. Your own hands/face in a mirror are free reference |
+| Photogrammetry (COLMAP/OpenMVS, Meshroom) | A specific real subject with consent | Hair, skin specularity and micro-motion break reconstruction; a phone orbit video is not a scan. Cleanup, retopo, groom are the real work |
+| Capture (MetaHuman Animator, MediaPipe, FreeMoCap, Audio2Face SDK) | Performance faster than keyframing | Capture is input, not product: cleanup, contact locking, retargeting are the job. ARKit-52 is an interchange format, not a quality guarantee — tongue, gaze, wrinkles die in conversion |
+| Local AI generation/reconstruction (TRELLIS.2, Hunyuan3D, Gaussian avatars) | Blockout, prop, silhouette reference | Generic image-to-3D has no identity/hand/face prior: fused fingers, dissolved ears/teeth, invented backs. Gaussian/NeRF avatars are the photographed person in the photographed clothes, not editable meshes, and usually non-commercial-licensed underneath |
+| Animal parametric (SMAL/BARC/AniMer) | Dog-shaped prior for fitting research | Non-commercial model files; shape space learned from 41 toy figurines; no fur/texture prior. There is no free photoreal quadruped solution — realistic route is a quadruped rig + hand skinning + groom, or a paid DCC-locked model |
 
-For a moving target update the gaze point in world space. Share large turns
-between eyes, neck, spine and a repositioning step. For repeated transitions
-match incoming velocity and support phase using the principles in
-[Motion Matching](https://github.com/orangeduck/Motion-Matching).
-Lock each planted sole or pad to its contact surface until lift-off. Adjust
-pelvis and stride if IK overextends. Preserve the observed paw order for the
-chosen gait. Let ears, tail and loose tissue settle after the torso.
+## Anti-patterns to check, by symptom
 
-## Review and deliver
+### Alive or not
 
-Render neutral, peak and recovery close-ups plus a full-body real-time
-playblast. Scrub across every cut between actions. Trace foot drift, gaze
-jumps, lip leaks, silhouette changes and fur intersections. Check the first
-and last velocities of loops. Deliver editable rig, named controls, clips,
-cue and contact markers, reference log and tested render settings. For
-runtime export bake constraints and verify corrective shapes and groom
-substitutes in the target viewer.
+- **Still perfect, moving corpse.** Uncanny failure is mostly prediction
+  mismatch in motion, invisible in stills. Gate separately: still → 10 s
+  silent video (blink, gaze, breath only) → with sound. Never approve video
+  from a portrait.
+- **Eyes parked.** Real gaze makes 1–2 microsaccades/sec and scans
+  eyes→mouth in conversation; random gaze aversion is worse than none.
+  Every gaze shift needs a target (person, object, thought), fast transit
+  (~20–80 ms), irregular dwell. Count shifts and destinations over 5 s.
+- **Timer blinks.** Rate is situational (~17/min rest, ~26 conversation,
+  ~4.5 reading, as rough guides) and clusters at phrase boundaries; closing
+  is faster than opening. Tie blinks to speech and gaze shifts, vary gaps.
+- **Head and eyes rotate as one rigid piece.** Real eyes counter-rotate
+  against head motion (VOR) and lead head turns by ~20–50 ms. Hold the gaze
+  target in world space; let the head follow.
+- **No breath, or 8–12 Hz tremor.** Stillness reads dead; generated
+  micro-tremor reads synthetic. Low-frequency breath (ribcage + shoulders +
+  nostrils coupled), no high-frequency noise. Check a 10 s still shot
+  sped up / differenced.
+- **Mirror-symmetric face, expression, coat pattern.** Real asymmetry in
+  bone, onset timing and amplitude (~5–15% as a guide) and markings.
+  Flip-compare the face; break mirrored UVs for animals.
+
+### Face close-up
+
+- **Iris painted on a sphere.** Real iris sits mm behind a bulging cornea;
+  parallax and a small sharp catchlight sell it. Test near-profile: iris/
+  sclera relative shift. Cornea dome + recessed iris + tear meniscus are
+  separate elements.
+- **Pure-white sclera, paper eyelids.** Sclera is warm, veined, shadowed by
+  the upper lid; lids have thickness and fold on closing. If sclera is the
+  brightest thing in grayscale, suspect it.
+- **Fluorescent teeth, glowing mouth.** Teeth are translucent off-white with
+  per-tooth variation; mouth interior is dark with wet highlights; a missing
+  tongue is itself an uncanny cue. Compare tooth vs sclera brightness.
+- **Lips never meet on /p b m/.** Viewers detect missing bilabial closure
+  fastest; permanent tight closure reads as rigor. Force closure frames,
+  keep a small individual rest gap.
+- **Face capture over-smoothed.** Saccades are <50 ms, lip-sync error is
+  detectable around ~70 ms; uniform smoothing kills both. Filter per region
+  (gaze/lids fast, cheeks/forehead slow); separate owners for lips, lids,
+  gaze, emotion.
+- **Camera distance blamed on sculpting.** At 30 cm the nose measures ~30%
+  wider relative to the face than at 1.5 m. Standardize evaluation distance
+  before reshaping anything.
+
+### Skin, hair, fur
+
+- **Lighting baked into albedo.** Photo-derived textures bake shadows in as
+  pigment; SSS then smears them darker. Test under uniform environment
+  light only — remaining shadow is baked. Good albedo alone looks flat and
+  slightly lifeless; redness belongs at ears, nose, cheeks, knuckles.
+- **SSS radius vs model scale.** Skin scattering is mm-scale (red ~3.6 mm,
+  green ~1.1, blue ~0.7 as guides); cm-vs-m units make the same number 100×
+  off. Fix real-world size first (head height ~0.2–0.25 m), judge SSS in
+  backlight: ears glow warm, cheeks don't. In frontal light SSS is nearly
+  invisible — and in three.js there is no true SSS; transmission is
+  refraction, raising it makes a glass doll. Fake with wrap diffuse +
+  thickness map, and label it a fake.
+- **Pore normals shimmer at mid-distance.** Sub-pixel normal detail averages
+  into *more* gloss; MSAA doesn't fix shading aliasing. Pan slowly and watch
+  cheek/forehead highlights blink. Fade micro-detail with distance, convert
+  lost normal variance to roughness; vary roughness T-zone vs cheek.
+- **Hair cards sort wrong, shine like ribbon.** Transparency sorts per
+  object; real hair has a sharp primary and a shifted colored secondary
+  anisotropic highlight. Orbit the head for front/back flips; default to
+  alpha cutout, flow-map anisotropy, dark roots → lighter tips.
+- **Helmet hairline, glowing scalp.** Density drops expose the cap; real
+  hairlines are irregular, peach fuzz changes the rim. Check parting and
+  hairline from above in backlight; tint the scalp cap toward hair color.
+- **Fur shells everywhere.** Shells look volumetric only face-on; at the
+  silhouette they stripe, and triangle count multiplies per shell. Painted
+  base (albedo+normal+roughness) + cards where the silhouette breaks +
+  shells only on small patches. Groom direction must follow anatomy and
+  gravity; wet fur clumps, darkens and glosses — a separate state.
+- **Strands assumed always right.** Strand hair is the hero close-up answer
+  and unshippable for crowds/GLB/mobile. Hybrid is standard: strands for
+  cutscene hero, cards for gameplay, mesh at distance.
+
+### Body and animal
+
+- **Hands like gloves.** Thumb has one fewer bone and sits ~90° rotated from
+  the finger plane; knuckles arc; phalanges shorten toward the tip. Your own
+  hand, posed and photographed, is the cheapest reference and test.
+- **Volume vanishes at joints.** Linear blend skinning doesn't preserve
+  volume; real tissue bulges orthogonally and wrinkles. Extreme-pose sheet
+  (shoulder 170°, elbow 140°, deep squat), measure silhouette width, add
+  pose-dependent correctives; clavicle/trapezius/neck move with the shoulder.
+- **Animal eyes in human configuration.** Prey: lateral eyes, horizontal
+  pupils, near-panoramic view; predators: frontal, binocular; many mammals
+  have eyeshine (tapetum). Eye placement is species identification — decide
+  it first, suspect a reused human eye shader last.
+- **Quadruped gait phase wrong.** Walk is 4-beat lateral sequence
+  (LH→LF→RH→RF, no suspension), trot diagonal pairs, gallop suspension
+  during flexion, not extension. Count footfall order and grounded feet per
+  frame; head/ears/tail lag a frame.
+- **Mocap skating and popping.** Raw capture contains label swaps, gaps,
+  noise; retargeting to different proportions reintroduces foot skating.
+  Track support points on a floor grid; lock contacts until lift-off,
+  hands on props/walls included.
+
+### Rights and evaluation
+
+- **"MIT repo" that downloads a non-commercial model.** The standard trap:
+  code is free, the SMPL/SMAL/BFM file fetched at setup is not, and NC terms
+  propagate into trained weights and outputs. Read what setup downloads,
+  not the repo badge. Same for "synthetic data" rendered from non-commercial
+  assets, and "free" scans that are personal-use only.
+- **Copyright license ≠ likeness consent.** A purchased scan or CC0 label
+  does not grant a recognizable digital double, advertising use, or AI
+  training rights. Editorial marking means rights are *not* cleared. Get
+  written, purpose-specific consent (3D reproduction, media, ads, training,
+  term, territory); deceased/minor/celebrity rules vary by jurisdiction —
+  treat "US cleared" as false precision. Famous animals and other people's
+  pets need owner permission too.
+- **Cherry-picked evaluation.** One light, one angle, one still proves
+  nothing; generated identity drifts with pose/expression/repeated edits.
+  Evaluate 3 lightings × 3 angles × video, and ask a third party whether it
+  is still the same individual. Tone mapping shifts skin hue with exposure —
+  judge skin through the final view transform, never albedo alone. TAA/
+  upscalers dissolve hair and lashes in motion; stills won't show it.
+
+## Verification gates (cheap, in order)
+
+1. Rights sentence written down: file copyright, likeness consent, allowed
+   outputs/media, raw redistribution — four separate answers.
+2. Still at standardized distance; uniform-light albedo check; backlight
+   SSS and hairline check; grayscale brightest-point check.
+3. Silent 10 s: gaze destinations counted, blink placement vs phrases,
+   breath present, no tremor; bilabial frames extracted.
+4. Extreme poses + gait footfall table + floor-grid contact tracking.
+5. Orbit test for hair/fur sorting; slow pan for specular shimmer and TAA
+   ghosting; exposure ±2 stops for skin hue drift.
+6. 3 lightings × 3 angles × video; identity check by someone who didn't
+   make it. Label untested distances/targets as untested.
+
+Deliver editable rig and groom source (not just exports), named controls,
+clips with cue/contact markers, reference and consent log, measured cost
+(strands/cards, texture memory, morph count, frame time) on target hardware.
