@@ -68,11 +68,11 @@ description: >-
 
 - Report which tools ran locally, which free assets or weights were downloaded, and which license conditions apply to the result. Name anything excluded because it needed a cloud service.
 
-## Available connectors
+## Connectors and MCP servers
 
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+- Check available MCP servers, plugins, and related local skills before building custom glue code.
 
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+- If nothing installed fits, look for a maintained local API or MCP server (keeping the local-only rule above), or write a small local script or wrapper instead of relying on hosted services.
 
 ## Websites
 
