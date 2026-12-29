@@ -2,7 +2,7 @@
 name: photorealistic-characters
 description: >-
   Create ultra-photorealistic human and animal models, close-up faces,
-  facial expressions, and continuous context-sensitive performance in Blender.
+  facial expressions, and continuous context-sensitive performance with or without Blender.
   Use for anatomical sculpting, skin and fur, facial capture, gaze, and realistic
   transitions between locomotion and interaction.
 ---
@@ -13,6 +13,12 @@ Keep reconstruction, inference, animation and rendering local. Cache permitted
 inputs first. Record source, version, date, consent for likeness and footage,
 and terms for code, weights, base meshes and exported assets separately.
 Use manual sculpting and keyframes when rights or hardware rule out a model.
+
+## Choose a local toolchain
+
+Read [Local character tools and Blender alternatives](references/tools.md)
+for MakeHuman or Dust3D bases, SculptGL studies, Mitsuba 3 portrait renders
+and Filament previews. Keep an editable rig for continuous motion.
 
 ## Establish the shot and build the body
 
