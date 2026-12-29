@@ -20,8 +20,6 @@ description: >-
 
 - Record the source, license, and download date of every asset and weight you use, so a later commercial or regional use can be checked without re-researching.
 
-- Read [the tool catalog](references/tools.md) before choosing tools. It lists repository URLs, external evaluations, hardware weight, license traps, and lighter alternatives for each tool, checked on 2026-12-29. Re-check stars, releases, and licenses before relying on them later.
-
 ## Choose by the kind of landscape
 
 - Start from what the scene is, not from a favorite tool. A real place, an invented natural scene, a prompt-generated world, a photo reconstruction, and a web scene each have a different default path below.
